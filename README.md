@@ -4,7 +4,6 @@
 <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
 <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
 <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" />
-<img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white" />
 <img src="https://img.shields.io/badge/Helmet-Security-success?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Rate%20Limiting-Enabled-red?style=for-the-badge" />
 
@@ -12,9 +11,9 @@
 
 ### Production-Ready Authentication & User Management Service
 
-Secure authentication service built with **Node.js, Express.js, MongoDB, and JWT** featuring access-refresh token rotation, HTTP-only cookie authentication, secure file uploads, Cloudinary integration, and production-grade security middleware.
+A secure authentication backend built with **Node.js, Express.js, MongoDB, and JWT**, featuring access-refresh token rotation, HTTP-only cookie authentication, bcrypt password hashing, and production-grade security middleware.
 
-**JWT Authentication • Refresh Token Rotation • Cloudinary Uploads • Secure Cookies • Helmet • Rate Limiting**
+**JWT Authentication • Refresh Token Rotation • Secure Cookies • Helmet • Rate Limiting • REST API**
 
 </div>
 
@@ -22,9 +21,11 @@ Secure authentication service built with **Node.js, Express.js, MongoDB, and JWT
 
 ## 🚀 Overview
 
-AuthFlow is a scalable authentication and user management backend designed for modern web applications.
+AuthFlow is a scalable authentication and user management service designed for modern web applications.
 
-The project implements industry-standard authentication practices including JWT-based authorization, refresh token rotation, password hashing with bcrypt, secure cookie management, media uploads with Cloudinary, and production-ready security hardening using Helmet, CORS, and Rate Limiting.
+The project implements industry-standard authentication practices including JWT-based authorization, refresh token rotation, password hashing using bcrypt, secure cookie management, and API protection through Helmet, CORS, and Rate Limiting.
+
+Built using a modular MVC architecture with centralized error handling and reusable middleware for maintainability and scalability.
 
 ---
 
@@ -44,10 +45,6 @@ Controllers
    │
    ▼
 MongoDB Database
-
-        ▲
-        │
-   Cloudinary Storage
 ```
 
 ---
@@ -57,11 +54,12 @@ MongoDB Database
 ### 🔐 Authentication
 
 * JWT Access Token Authentication
-* Refresh Token Rotation
+* Refresh Token Rotation Strategy
 * Secure Login & Logout
 * Password Change Functionality
 * Session Management
 * Protected Route Authorization
+* Cookie-Based Authentication
 
 ### 👤 User Management
 
@@ -69,27 +67,27 @@ MongoDB Database
 * User Login
 * User Logout
 * Current User Retrieval
-* Profile Updates
-* Avatar Upload
-* Cover Image Upload
-
-### 📂 Media Management
-
-* Avatar Upload Support
-* Cover Image Upload Support
-* Cloudinary Integration
-* Multer File Processing
-* Automatic Temporary File Cleanup
+* Update Account Information
+* Password Management
 
 ### 🛡 Security
 
 * bcrypt Password Hashing
 * HTTP-Only Cookies
 * Helmet Security Headers
-* Rate Limiting
-* CORS Protection
+* Rate Limiting Protection
+* CORS Configuration
 * Secure Environment Variables
 * Token Verification Middleware
+
+### ⚡ Backend Practices
+
+* MVC Architecture
+* Centralized Error Handling
+* Async Error Wrapper Pattern
+* Reusable Middleware
+* Consistent API Responses
+* Environment-Based Configuration
 
 ---
 
@@ -104,7 +102,6 @@ MongoDB Database
 | Brute Force Protection  | Rate Limiting               |
 | Security Headers        | Helmet                      |
 | Cross-Origin Protection | CORS                        |
-| File Upload Security    | Multer + Cloudinary         |
 | Error Handling          | Centralized API Responses   |
 | Environment Security    | dotenv Configuration        |
 
@@ -119,8 +116,6 @@ MongoDB Database
 | Database          | MongoDB + Mongoose                              |
 | Authentication    | JWT (jsonwebtoken)                              |
 | Password Security | bcrypt                                          |
-| File Upload       | Multer                                          |
-| Cloud Storage     | Cloudinary                                      |
 | Security          | Helmet, CORS, Cookie Parser, Express Rate Limit |
 | Development Tools | Nodemon, dotenv                                 |
 
@@ -131,8 +126,7 @@ MongoDB Database
 ### Prerequisites
 
 * Node.js v18+
-* MongoDB Instance (Local or Atlas)
-* Cloudinary Account
+* MongoDB Atlas or Local MongoDB Instance
 
 ### 1. Clone Repository
 
@@ -150,7 +144,7 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the root directory.
 
 ```env
 PORT=8000
@@ -164,10 +158,6 @@ REFRESH_TOKEN_SECRET=your_refresh_token_secret
 REFRESH_TOKEN_EXPIRY=10d
 
 CORS_ORIGIN=http://localhost:3000
-
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_SECRET_KEY=your_secret_key
 ```
 
 ### 4. Start Server
@@ -203,14 +193,12 @@ src/
 │   └── user.routes.js
 │
 ├── middleware/
-│   ├── auth.middleware.js
-│   └── multer.middleware.js
+│   └── auth.middleware.js
 │
 ├── utils/
 │   ├── ApiError.js
 │   ├── ApiResponse.js
-│   ├── asyncHandler.js
-│   └── cloudinary.js
+│   └── asyncHandler.js
 │
 ├── db/
 │   └── index.js
@@ -234,19 +222,17 @@ src/
 | Method | Endpoint             | Description               |
 | ------ | -------------------- | ------------------------- |
 | POST   | /users/register      | Register New User         |
-| POST   | /users/login         | Login User                |
+| POST   | /users/login         | Authenticate User         |
 | POST   | /users/refresh-token | Generate New Access Token |
 
 ### 🔒 Protected Routes
 
-| Method | Endpoint               | Description            |
-| ------ | ---------------------- | ---------------------- |
-| POST   | /users/logout          | Logout User            |
-| POST   | /users/change-password | Change Password        |
-| GET    | /users/current-user    | Get Current User       |
-| PATCH  | /users/update-account  | Update Account Details |
-| PATCH  | /users/avatar          | Update Avatar          |
-| PATCH  | /users/cover-image     | Update Cover Image     |
+| Method | Endpoint               | Description                |
+| ------ | ---------------------- | -------------------------- |
+| POST   | /users/logout          | Logout User                |
+| POST   | /users/change-password | Change Password            |
+| GET    | /users/current-user    | Get Current User           |
+| PATCH  | /users/update-account  | Update Account Information |
 
 ---
 
@@ -283,13 +269,13 @@ Access Token Expired
 Refresh Token Endpoint
 
       ▼
-New Access Token Generated
+Generate New Access Token
 
 Logout
       │
       ▼
-Refresh Token Invalidated
-Cookies Cleared
+Clear Cookies
+Invalidate Refresh Token
 ```
 
 ---
@@ -324,11 +310,11 @@ This project demonstrates practical experience with:
 * Refresh Token Rotation Strategy
 * Express Middleware Architecture
 * MongoDB & Mongoose ODM
-* Secure File Upload Handling
-* Cloudinary Storage Integration
-* REST API Design
-* Error Handling Patterns
+* RESTful API Design
+* Secure Cookie Management
+* Password Hashing with bcrypt
 * Backend Security Best Practices
+* Error Handling Patterns
 * Production-Ready Node.js Development
 
 ---
@@ -336,13 +322,13 @@ This project demonstrates practical experience with:
 ## 🚀 Future Improvements
 
 * Redis Token Blacklisting
-* Docker Support
-* CI/CD Pipeline
+* Role-Based Access Control (RBAC)
+* Email Verification
+* Password Reset Functionality
+* Docker Containerization
 * Swagger API Documentation
 * Unit & Integration Testing
-* Role-Based Access Control (RBAC)
-* Winston Logging
-* Email Verification & Password Reset
+* CI/CD Pipeline
 
 ---
 
