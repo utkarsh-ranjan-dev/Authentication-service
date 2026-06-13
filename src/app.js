@@ -5,21 +5,22 @@ import cookieParser from "cookie-parser"
 import helmet from "helmet"
 import rateLimit from "express-rate-limit"
 
-const app = express()
+const app = express();
 
+app.set("trust proxy", 1);
 // Security middleware FIRST
 app.use(helmet())
 app.use(rateLimit({
     windowMs: 15 * 60 * 1000,
-   max: 10000,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: "Too many requests from this IP, please try again later"
+    max: 10000,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: "Too many requests from this IP, please try again later"
 }))
 
 // CORS and parsing
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin: process.env.CORS_ORIGIN,
     credentials: true
 }))
 app.use(express.json({ limit: "16kb" }))
