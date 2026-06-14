@@ -37,7 +37,7 @@ app.use("/api/v1/users", userRoutes)
 
 
 // Error handler LAST
-app.use((err, req, res, next) => {
+app.use((err, req, res) => {
     const statusCode = err.statusCode || 500
     const message = err.message || "Internal Server Error"
 
