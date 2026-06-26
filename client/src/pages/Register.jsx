@@ -37,10 +37,15 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-purple-50 px-4 py-8">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="mx-auto h-16 w-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+    <div className="min-h-screen flex items-center justify-center animated-bg relative overflow-hidden px-4 py-8">
+      <div className="orb orb-1" />
+      <div className="orb orb-2" />
+      <div className="orb orb-3" />
+      <div className="orb orb-4" />
+
+      <div className="w-full max-w-md relative z-10">
+        <div className="text-center mb-8 animate-fade-in-up">
+          <div className="mx-auto h-16 w-16 glass-card rounded-2xl flex items-center justify-center mb-4 animate-bounce-in shadow-glass-lg">
             <svg
               className="h-8 w-8 text-primary-600"
               fill="none"
@@ -55,19 +60,18 @@ const Register = () => {
               />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Create account</h1>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+            Create account
+          </h1>
           <p className="mt-2 text-gray-600">
             Get started with your free account
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="glass-card rounded-3xl p-8 animate-fade-in-up stagger-1">
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="fullName"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-2 opacity-0">
+              <label htmlFor="fullName" className="glass-label">
                 Full name
               </label>
               <input
@@ -78,16 +82,13 @@ const Register = () => {
                 required
                 value={formData.fullName}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="John Doe"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="username"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-3 opacity-0">
+              <label htmlFor="username" className="glass-label">
                 Username
               </label>
               <input
@@ -98,16 +99,13 @@ const Register = () => {
                 required
                 value={formData.username}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="johndoe"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-4 opacity-0">
+              <label htmlFor="email" className="glass-label">
                 Email address
               </label>
               <input
@@ -118,16 +116,13 @@ const Register = () => {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="you@example.com"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-5 opacity-0">
+              <label htmlFor="password" className="glass-label">
                 Password
               </label>
               <div className="relative">
@@ -139,17 +134,17 @@ const Register = () => {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400 pr-12"
+                  className="input-field pr-12"
                   placeholder="Min 6 characters"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary-600 transition-all duration-300 hover:scale-110"
                 >
                   {showPassword ? (
                     <svg
-                      className="h-5 w-5"
+                      className="h-5 w-5 transition-all duration-300"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -163,7 +158,7 @@ const Register = () => {
                     </svg>
                   ) : (
                     <svg
-                      className="h-5 w-5"
+                      className="h-5 w-5 transition-all duration-300"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -186,28 +181,30 @@ const Register = () => {
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-primary-400 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2 mt-2"
-            >
-              {isSubmitting ? (
-                <>
-                  <Spinner size="sm" />
-                  <span>Creating account...</span>
-                </>
-              ) : (
-                <span>Create account</span>
-              )}
-            </button>
+            <div className="animate-fade-in-up stagger-6 opacity-0">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary mt-2"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Spinner size="sm" />
+                    <span>Creating account...</span>
+                  </>
+                ) : (
+                  <span>Create account</span>
+                )}
+              </button>
+            </div>
           </form>
 
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center animate-fade-in-up stagger-6 opacity-0">
             <p className="text-sm text-gray-600">
               Already have an account?{" "}
               <Link
                 to="/login"
-                className="font-semibold text-primary-600 hover:text-primary-700 transition-colors"
+                className="font-semibold bg-gradient-to-r from-primary-600 to-purple-600 bg-clip-text text-transparent hover:from-primary-700 hover:to-purple-700 transition-all duration-300"
               >
                 Sign in
               </Link>

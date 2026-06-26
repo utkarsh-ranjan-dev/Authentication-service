@@ -48,10 +48,14 @@ const ChangePassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-8">
-          <div className="mx-auto h-16 w-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+    <div className="min-h-screen animated-bg relative overflow-hidden">
+      <div className="orb orb-1" style={{ width: '280px', height: '280px' }} />
+      <div className="orb orb-2" style={{ width: '220px', height: '220px' }} />
+      <div className="orb orb-3" style={{ width: '200px', height: '200px' }} />
+
+      <div className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+        <div className="text-center mb-8 animate-fade-in-up">
+          <div className="mx-auto h-16 w-16 glass-card rounded-2xl flex items-center justify-center mb-4 animate-bounce-in shadow-glass-lg">
             <svg
               className="h-8 w-8 text-primary-600"
               fill="none"
@@ -66,19 +70,18 @@ const ChangePassword = () => {
               />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Change Password</h1>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+            Change Password
+          </h1>
           <p className="mt-2 text-gray-600">
             Update your password to keep your account secure
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="glass-card rounded-3xl p-8 animate-fade-in-up stagger-1">
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label
-                htmlFor="oldPassword"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-2 opacity-0">
+              <label htmlFor="oldPassword" className="glass-label">
                 Current password
               </label>
               <input
@@ -88,16 +91,13 @@ const ChangePassword = () => {
                 required
                 value={formData.oldPassword}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="Enter current password"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="newPassword"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-3 opacity-0">
+              <label htmlFor="newPassword" className="glass-label">
                 New password
               </label>
               <input
@@ -107,16 +107,13 @@ const ChangePassword = () => {
                 required
                 value={formData.newPassword}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="Min 6 characters"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-4 opacity-0">
+              <label htmlFor="confirmPassword" className="glass-label">
                 Confirm new password
               </label>
               <input
@@ -126,12 +123,12 @@ const ChangePassword = () => {
                 required
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="Re-enter new password"
               />
             </div>
 
-            <div className="flex items-center">
+            <div className="flex items-center animate-fade-in-up stagger-5 opacity-0">
               <input
                 id="showPasswords"
                 type="checkbox"
@@ -147,20 +144,22 @@ const ChangePassword = () => {
               </label>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-primary-400 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2"
-            >
-              {isSubmitting ? (
-                <>
-                  <Spinner size="sm" />
-                  <span>Updating...</span>
-                </>
-              ) : (
-                <span>Update Password</span>
-              )}
-            </button>
+            <div className="animate-fade-in-up stagger-6 opacity-0">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Spinner size="sm" />
+                    <span>Updating...</span>
+                  </>
+                ) : (
+                  <span>Update Password</span>
+                )}
+              </button>
+            </div>
           </form>
         </div>
       </div>

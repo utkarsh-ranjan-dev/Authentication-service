@@ -1,4 +1,10 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -14,8 +20,12 @@ const PublicRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Spinner size="lg" />
+      <div className="min-h-screen flex items-center justify-center animated-bg relative overflow-hidden">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="relative z-10 animate-fade-in">
+          <Spinner size="lg" />
+        </div>
       </div>
     );
   }
@@ -29,18 +39,25 @@ const PublicRoute = ({ children }) => {
 
 const AppContent = () => {
   const { loading } = useAuth();
+  const location = useLocation();
+  const isAuthPage =
+    location.pathname === "/login" || location.pathname === "/register";
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Spinner size="lg" />
+      <div className="min-h-screen flex items-center justify-center animated-bg relative overflow-hidden">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="relative z-10 animate-fade-in">
+          <Spinner size="lg" />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
+    <div className="min-h-screen">
+      {!isAuthPage && <Navbar />}
       <Routes>
         <Route
           path="/login"
@@ -90,10 +107,15 @@ const App = () => {
           toastOptions={{
             duration: 4000,
             style: {
-              borderRadius: "12px",
-              background: "#1f2937",
-              color: "#fff",
+              borderRadius: "16px",
+              background: "rgba(255, 255, 255, 0.8)",
+              backdropFilter: "blur(16px)",
+              WebkitBackdropFilter: "blur(16px)",
+              border: "1px solid rgba(255, 255, 255, 0.3)",
+              boxShadow: "0 8px 32px rgba(31, 38, 135, 0.12)",
+              color: "#1f2937",
               fontSize: "14px",
+              padding: "12px 16px",
             },
             success: {
               iconTheme: {

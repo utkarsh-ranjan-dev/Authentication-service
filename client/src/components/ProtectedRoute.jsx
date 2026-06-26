@@ -7,8 +7,12 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Spinner size="lg" />
+      <div className="min-h-screen flex items-center justify-center animated-bg relative overflow-hidden">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="relative z-10 animate-fade-in">
+          <Spinner size="lg" />
+        </div>
       </div>
     );
   }

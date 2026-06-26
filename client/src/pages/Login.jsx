@@ -35,10 +35,14 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-purple-50 px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="mx-auto h-16 w-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+    <div className="min-h-screen flex items-center justify-center animated-bg relative overflow-hidden px-4">
+      <div className="orb orb-1" />
+      <div className="orb orb-2" />
+      <div className="orb orb-3" />
+
+      <div className="w-full max-w-md relative z-10">
+        <div className="text-center mb-8 animate-fade-in-up">
+          <div className="mx-auto h-16 w-16 glass-card rounded-2xl flex items-center justify-center mb-4 animate-bounce-in shadow-glass-lg">
             <svg
               className="h-8 w-8 text-primary-600"
               fill="none"
@@ -53,19 +57,18 @@ const Login = () => {
               />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Welcome back</h1>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+            Welcome back
+          </h1>
           <p className="mt-2 text-gray-600">
             Sign in to your account to continue
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="glass-card rounded-3xl p-8 animate-fade-in-up stagger-1">
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-2 opacity-0">
+              <label htmlFor="email" className="glass-label">
                 Email address
               </label>
               <input
@@ -76,16 +79,13 @@ const Login = () => {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400"
+                className="input-field"
                 placeholder="you@example.com"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+            <div className="animate-fade-in-up stagger-3 opacity-0">
+              <label htmlFor="password" className="glass-label">
                 Password
               </label>
               <div className="relative">
@@ -97,17 +97,17 @@ const Login = () => {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all text-gray-900 placeholder-gray-400 pr-12"
+                  className="input-field pr-12"
                   placeholder="Enter your password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary-600 transition-all duration-300 hover:scale-110"
                 >
                   {showPassword ? (
                     <svg
-                      className="h-5 w-5"
+                      className="h-5 w-5 transition-all duration-300"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -121,7 +121,7 @@ const Login = () => {
                     </svg>
                   ) : (
                     <svg
-                      className="h-5 w-5"
+                      className="h-5 w-5 transition-all duration-300"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -144,28 +144,30 @@ const Login = () => {
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-primary-400 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2"
-            >
-              {isSubmitting ? (
-                <>
-                  <Spinner size="sm" />
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                <span>Sign in</span>
-              )}
-            </button>
+            <div className="animate-fade-in-up stagger-4 opacity-0">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Spinner size="sm" />
+                    <span>Signing in...</span>
+                  </>
+                ) : (
+                  <span>Sign in</span>
+                )}
+              </button>
+            </div>
           </form>
 
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center animate-fade-in-up stagger-5 opacity-0">
             <p className="text-sm text-gray-600">
               Don&apos;t have an account?{" "}
               <Link
                 to="/register"
-                className="font-semibold text-primary-600 hover:text-primary-700 transition-colors"
+                className="font-semibold bg-gradient-to-r from-primary-600 to-purple-600 bg-clip-text text-transparent hover:from-primary-700 hover:to-purple-700 transition-all duration-300"
               >
                 Create one
               </Link>
