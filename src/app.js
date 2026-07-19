@@ -36,8 +36,18 @@ app.use("/api/v1/users", userRoutes)
 
 
 
-// Error handler LAST
-app.use((err, req, res) => {
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        statusCode: 404,
+        message: `Route ${req.originalUrl} not found`
+    })
+})
+
+// Error handler LAST (must have 4 params for Express 5)
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
     const statusCode = err.statusCode || 500
     const message = err.message || "Internal Server Error"
 
@@ -46,15 +56,6 @@ app.use((err, req, res) => {
         statusCode,
         message,
         errors: err.errors || []
-    })
-})
-
-// 404 handler
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        statusCode: 404,
-        message: `Route ${req.originalUrl} not found`
     })
 })
 
