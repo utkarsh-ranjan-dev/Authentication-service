@@ -132,6 +132,55 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateCoverImage = async (file) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const formData = new FormData();
+      formData.append("coverImage", file);
+
+      const response = await api.patch("/api/v1/users/cover-image", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      
+      const updatedUser = response.data?.data;
+      if (updatedUser) {
+        setUser(updatedUser);
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+      }
+      setLoading(false);
+      return { success: true, data: updatedUser };
+    } catch (err) {
+      const message = err.response?.data?.message || "Cover image update failed";
+      setError(message);
+      setLoading(false);
+      return { success: false, message };
+    }
+  };
+
+  const resetCoverImage = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await api.delete("/api/v1/users/cover-image");
+      
+      const updatedUser = response.data?.data;
+      if (updatedUser) {
+        setUser(updatedUser);
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+      }
+      setLoading(false);
+      return { success: true, data: updatedUser };
+    } catch (err) {
+      const message = err.response?.data?.message || "Cover image reset failed";
+      setError(message);
+      setLoading(false);
+      return { success: false, message };
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -141,6 +190,8 @@ export const AuthProvider = ({ children }) => {
     logout,
     changePassword,
     updateAvatar,
+    updateCoverImage,
+    resetCoverImage,
     clearError,
     setUser,
     checkAuthStatus,
