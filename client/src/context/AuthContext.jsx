@@ -104,6 +104,34 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateAvatar = async (file) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const formData = new FormData();
+      formData.append("avatar", file);
+
+      const response = await api.patch("/api/v1/users/avatar", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      
+      const updatedUser = response.data?.data;
+      if (updatedUser) {
+        setUser(updatedUser);
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+      }
+      setLoading(false);
+      return { success: true, data: updatedUser };
+    } catch (err) {
+      const message = err.response?.data?.message || "Avatar update failed";
+      setError(message);
+      setLoading(false);
+      return { success: false, message };
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -112,6 +140,7 @@ export const AuthProvider = ({ children }) => {
     login,
     logout,
     changePassword,
+    updateAvatar,
     clearError,
     setUser,
     checkAuthStatus,

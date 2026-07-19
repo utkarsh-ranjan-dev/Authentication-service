@@ -4,9 +4,19 @@ import { useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 
 const Navbar = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateAvatar } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setUploading(true);
+      await updateAvatar(file);
+      setUploading(false);
+    }
+  };
 
   const handleLogout = async () => {
     const result = await logout();
@@ -63,15 +73,38 @@ const Navbar = () => {
                   Change Password
                 </Link>
                 <div className="flex items-center space-x-3 ml-4 pl-4 border-l border-gray-200/50">
-                  <div className="flex items-center space-x-2.5 group">
-                    <div className="relative">
-                      <div className="h-9 w-9 rounded-full bg-gradient-to-br from-primary-400 to-purple-500 flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-110">
-                        <span className="text-white font-semibold text-sm">
-                          {user.fullName?.charAt(0)?.toUpperCase()}
-                        </span>
-                      </div>
-                      <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 bg-green-400 rounded-full border-2 border-white" />
-                    </div>
+                  <div className="flex items-center space-x-2.5">
+                    <label className="relative cursor-pointer group block" title="Upload new avatar">
+                      <input 
+                        type="file" 
+                        accept="image/*" 
+                        className="hidden" 
+                        onChange={handleAvatarChange} 
+                        disabled={uploading} 
+                      />
+                      {user?.avatar ? (
+                        <img 
+                          src={user.avatar} 
+                          alt="Profile" 
+                          className="h-9 w-9 rounded-full object-cover shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:opacity-75" 
+                        />
+                      ) : (
+                        <div className="h-9 w-9 rounded-full bg-gradient-to-br from-primary-400 to-purple-500 flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:opacity-75">
+                          <span className="text-white font-semibold text-sm">
+                            {user.fullName?.charAt(0)?.toUpperCase()}
+                          </span>
+                        </div>
+                      )}
+                      {uploading && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full z-10">
+                          <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                        </div>
+                      )}
+                      <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 bg-green-400 rounded-full border-2 border-white z-20" />
+                    </label>
                     <span className="text-sm font-medium text-gray-700">
                       {user.fullName}
                     </span>
@@ -124,11 +157,36 @@ const Navbar = () => {
               <>
                 <div className="px-3 py-3">
                   <div className="flex items-center space-x-3">
-                    <div className="h-11 w-11 rounded-full bg-gradient-to-br from-primary-400 to-purple-500 flex items-center justify-center shadow-md">
-                      <span className="text-white font-semibold">
-                        {user.fullName?.charAt(0)?.toUpperCase()}
-                      </span>
-                    </div>
+                    <label className="relative cursor-pointer group block" title="Upload new avatar">
+                      <input 
+                        type="file" 
+                        accept="image/*" 
+                        className="hidden" 
+                        onChange={handleAvatarChange} 
+                        disabled={uploading} 
+                      />
+                      {user?.avatar ? (
+                        <img 
+                          src={user.avatar} 
+                          alt="Profile" 
+                          className="h-11 w-11 rounded-full object-cover shadow-md transition-transform duration-300 group-hover:opacity-75" 
+                        />
+                      ) : (
+                        <div className="h-11 w-11 rounded-full bg-gradient-to-br from-primary-400 to-purple-500 flex items-center justify-center shadow-md transition-transform duration-300 group-hover:opacity-75">
+                          <span className="text-white font-semibold">
+                            {user.fullName?.charAt(0)?.toUpperCase()}
+                          </span>
+                        </div>
+                      )}
+                      {uploading && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full z-10">
+                          <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                        </div>
+                      )}
+                    </label>
                     <div>
                       <p className="text-sm font-medium text-gray-900">
                         {user.fullName}
