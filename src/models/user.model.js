@@ -25,6 +25,12 @@ const userSchema = new Schema(
             trim: true, 
             index: true
         },
+        avatar: {
+            type: String, // cloudinary url
+        },
+        coverImage: {
+            type: String, // cloudinary url
+        },
         
         password: {
             type: String,
